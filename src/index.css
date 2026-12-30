@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #081A34;
+  --color-navy-light: #0F294D;
+  --color-tech-blue: #0875C9;
+  --color-tech-blue-dark: #065FA3;
+  --color-gold: #FFC738;
+  --color-gold-dark: #E0A81E;
+  --color-surface: #F6F9FC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #0875C9;
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native dialog scroll containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(8, 26, 52, 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Defer validation error styling until user interaction */
+:is(input, select, textarea):user-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
