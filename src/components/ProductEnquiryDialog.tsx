@@ -181,7 +181,7 @@ export function ProductEnquiryDialog({ product, onClose }: ProductEnquiryDialogP
                     type="tel"
                     inputMode="tel"
                     required
-                    pattern="(?:\+?91[\s-]?)?[6-9]\d{9}"
+                    pattern="(?:\+?91[\s\-]?)?[6-9]\d{9}"
                     autoComplete="tel"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
